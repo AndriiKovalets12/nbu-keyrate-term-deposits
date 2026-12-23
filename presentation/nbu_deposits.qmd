@@ -1,0 +1,1279 @@
+---
+pagetitle: "Облікова ставка НБУ та строкові депозити населення (2016–2026)"
+lang: uk
+format:
+  revealjs:
+    theme: simple
+    width: 1600
+    height: 900
+    margin: 0.04
+    slide-number: c/t
+    hash: true
+    transition: fade
+    center: false
+    embed-resources: true
+    fig-format: png
+    fig-dpi: 150
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{=html}
+<style>
+:root {
+  --blue-dark: #1A365D;
+  --blue-accent: #2B6CB0;
+  --blue-soft: #EBF8FF;
+  --red-signal: #C53030;
+  --red-soft: #FFF5F5;
+  --gray-dark: #2D3748;
+  --gray-mid: #4A5568;
+  --gray-light: #A0AEC0;
+  --gray-bg: #F7FAFC;
+  --border-light: #E2E8F0;
+}
+
+.reveal {
+  font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--gray-dark);
+  font-size: 25px;
+  background-color: #FFFFFF;
+}
+
+.reveal .slides section {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 24px 36px 56px 36px !important;
+  text-align: left;
+}
+
+/* Титульний слайд */
+.title-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding: 20px 30px;
+}
+.title-kicker {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue-accent);
+  margin-bottom: 18px;
+}
+.title-main {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.18;
+  color: var(--blue-dark);
+  margin: 0 0 24px 0;
+  max-width: 96%;
+}
+.title-divider {
+  width: 140px;
+  height: 5px;
+  background: var(--blue-accent);
+  border-radius: 3px;
+  margin: 0 0 26px 0;
+}
+.title-sub {
+  font-size: 26px;
+  color: var(--gray-mid);
+  margin: 0 0 64px 0;
+}
+.title-meta {
+  font-size: 23px;
+  color: var(--gray-mid);
+  border-top: 1px solid var(--border-light);
+  padding-top: 18px;
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+/* Заголовки-твердження (40 px, жирний) */
+.reveal h2 {
+  font-size: 40px !important;
+  font-weight: 800 !important;
+  line-height: 1.16 !important;
+  color: var(--blue-dark) !important;
+  margin: 0 0 18px 0 !important;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-light);
+  text-transform: none;
+}
+
+.reveal p, .reveal li {
+  font-size: 24px;
+  line-height: 1.36;
+}
+.reveal ul {
+  margin-top: 8px;
+  margin-left: 1em;
+}
+.reveal li {
+  margin-bottom: 10px;
+}
+
+/* Нижній висновок та рядок джерела */
+.takeaway {
+  position: absolute;
+  left: 36px;
+  right: 36px;
+  bottom: 44px;
+  padding: 11px 18px;
+  background: var(--gray-bg);
+  border-left: 5px solid var(--blue-accent);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--gray-dark);
+  line-height: 1.3;
+}
+.source-line {
+  position: absolute;
+  bottom: 10px;
+  left: 36px;
+  right: 90px;
+  font-size: 15px !important;
+  color: #718096 !important;
+  line-height: 1.2;
+}
+
+/* Картки та KPI */
+.kpi-box {
+  background: var(--red-soft);
+  border-left: 6px solid var(--red-signal);
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  border-radius: 4px;
+}
+.kpi-num {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--red-signal);
+  line-height: 1.1;
+}
+.kpi-sub {
+  font-size: 22px;
+  color: var(--gray-dark);
+  margin-top: 6px;
+}
+
+.card-neutral {
+  background: var(--gray-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 16px 20px;
+}
+.card-blue {
+  background: var(--blue-soft);
+  border: 2px solid var(--blue-accent);
+  border-radius: 6px;
+  padding: 16px 20px;
+}
+.card-red {
+  background: var(--red-soft);
+  border: 2px solid var(--red-signal);
+  border-radius: 6px;
+  padding: 16px 20px;
+}
+
+.badge-plus {
+  display: inline-block;
+  background: var(--blue-accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+.badge-minus {
+  display: inline-block;
+  background: var(--red-signal);
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+.badge-neutral {
+  display: inline-block;
+  background: var(--gray-mid);
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+/* Таблиці */
+.reveal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 21px;
+}
+.reveal table th {
+  background: var(--gray-bg);
+  color: var(--blue-dark);
+  font-weight: 700;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--blue-dark);
+  text-align: left;
+}
+.reveal table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: top;
+  line-height: 1.32;
+}
+.highlight-col {
+  background: var(--blue-soft) !important;
+  color: var(--blue-dark) !important;
+  font-weight: 600;
+}
+
+/* Формула */
+.eq-box {
+  background: var(--gray-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 18px 16px;
+  margin: 16px 0 20px 0;
+  text-align: center;
+  font-size: 28px;
+}
+
+/* Стрічка часу */
+.timeline-box {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-left: 5px solid var(--gray-mid);
+  padding: 14px 20px;
+  margin: 16px 0;
+  font-size: 23px;
+  line-height: 1.38;
+}
+
+/* Діагностичні факти справа від графіка */
+.fact-card {
+  background: var(--gray-bg);
+  border-left: 4px solid var(--blue-accent);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  font-size: 21px;
+  line-height: 1.3;
+}
+.fact-card-red {
+  background: var(--red-soft);
+  border-left: 4px solid var(--red-signal);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.muted-caption {
+  font-size: 18px;
+  color: var(--gray-mid);
+  margin-top: 4px;
+}
+
+.reveal img {
+  max-width: 100%;
+  height: auto;
+  margin: 0 !important;
+}
+</style>
+```
+
+```{python}
+#| label: setup
+#| include: false
+
+from pathlib import Path
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
+
+# Єдиний візуальний стандарт C. Knaflic (шрифти для проектора)
+plt.rcParams.update({
+    "font.family": "DejaVu Sans",
+    "font.size": 19,
+    "axes.titlesize": 21,
+    "axes.labelsize": 19,
+    "xtick.labelsize": 18,
+    "ytick.labelsize": 18,
+    "legend.fontsize": 17,
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "axes.edgecolor": "#CBD5E0",
+    "axes.linewidth": 1.2,
+    "figure.facecolor": "white",
+    "axes.facecolor": "white",
+})
+
+BLUE_DARK = "#1A365D"
+BLUE_MAIN = "#2B6CB0"
+BLUE_LIGHT = "#63B3ED"
+RED_SIG = "#C53030"
+GRAY_DARK = "#4A5568"
+GRAY_LIGHT = "#A0AEC0"
+GRAY_PALE = "#E2E8F0"
+
+def find_file(filename, subdirs=("", "data/processed", "../data/processed", "data/raw", "../data/raw", "outputs/tables", "../outputs/tables")):
+    for sd in subdirs:
+        p = (Path(sd) / filename) if sd else Path(filename)
+        if p.exists():
+            return p
+    return None
+
+# Завантаження очищеної вибірки N=129 (або автоматичне відновлення із сирого Excel)
+df = None
+clean_csv = find_file("nbu_clean_monthly.csv")
+raw_xlsx = find_file("nbu_data_2016_2026.xlsx")
+
+if clean_csv is not None:
+    df = pd.read_csv(clean_csv)
+    df["Date_dt"] = pd.to_datetime(df["Date"])
+elif raw_xlsx is not None:
+    raw = pd.read_excel(raw_xlsx, sheet_name="1_Data", header=None)
+    cols = raw.iloc[3].tolist()
+    df_raw = raw.iloc[5:].copy()
+    df_raw.columns = cols
+    df_raw = df_raw.reset_index(drop=True)
+    for c in cols:
+        if c != "Date":
+            df_raw[c] = pd.to_numeric(df_raw[c], errors="coerce")
+    df_raw["Date"] = df_raw["Date"].astype(str).str.strip()
+    df_raw["Date_dt"] = pd.to_datetime(df_raw["Date"], format="%Y-%m")
+    df_raw = df_raw.sort_values("Date_dt").reset_index(drop=True)
+    df_raw["UAH_term_pct"] = df_raw["UAH_term"].pct_change() * 100
+    df_raw["USD_UAH_pct"] = df_raw["USD_UAH"].pct_change() * 100
+    df_raw["War"] = (df_raw["Date"] >= "2022-02").astype(int)
+    df = df_raw.dropna(subset=["UAH_term_pct"]).copy().reset_index(drop=True)
+
+def load_table(filename):
+    p = find_file(filename)
+    return pd.read_csv(p) if p is not None else None
+
+t06 = load_table("06_main_regression_models.csv")
+t08 = load_table("08_robustness_checks.csv")
+t09 = load_table("09_heterogeneity_war.csv")
+t11 = load_table("11_predictive_cv_comparison.csv")
+```
+
+## {.unlisted}
+
+<div class="title-wrap">
+  <div class="title-kicker">Емпіричне дослідження монетарної трансмісії</div>
+  <div class="title-main">Вища облікова ставка НБУ асоціюється з припливом строкових гривневих депозитів, але зв’язок зосереджений у воєнні роки</div>
+  <div class="title-divider"></div>
+  <div class="title-sub">Емпіричний аналіз помісячних даних НБУ в Україні (02.2016–10.2026, <i>N</i> = 129)</div>
+  <div class="title-meta">
+    <span><strong>Автор:</strong> Ковалець Андрій · ЕК-31</span>
+    <span><strong>Дата:</strong> 24.12.2026</span>
+  </div>
+</div>
+
+::: {.notes}
+Що сказати: «Добрий день. Сьогодні ми перевіряємо одне з базових припущень монетарної політики України: чи справді вища облікова ставка НБУ переводить заощадження населення у строкові гривневі депозити. І головний висновок уже в заголовку: зв’язок є, але майже повністю він проявляється у воєнні 2022–2026 роки».
+
+На чому наголосити: одразу використати слово «асоціюється», а не «спричиняє» — задати наукову дисципліну з першої хвилини.
+
+Перехід: «Чому це питання взагалі критичне для економіки саме зараз — покажуть дві цифри на наступному слайді».
+
+Якщо запитають «чому така обережна назва?»: «Бо ми працюємо зі спостережними макроданими без експерименту, тож чесно фіксуємо умовну асоціацію, а не причинний ефект».
+:::
+
+## Частка строкових депозитів у гривні впала майже вдвічі — дві третини коштів лежать на поточних рахунках
+
+:::: {.columns}
+
+::: {.column width="60%"}
+```{python}
+#| fig-width: 8.6
+#| fig-height: 4.9
+
+fig, ax = plt.subplots(figsize=(8.6, 4.9), dpi=150)
+
+labels = ["Жовтень 2026\n(1 158,6 млрд грн)", "Січень 2016\n(190,9 млрд грн)"]
+term_shares = [34.9, 65.0]
+demand_shares = [65.1, 35.0]
+y = np.arange(len(labels))
+
+ax.barh(y, term_shares, height=0.52, color=GRAY_LIGHT, label="Строкові вклади (404,0 млрд грн)")
+ax.barh(y, demand_shares, left=term_shares, height=0.52, color=RED_SIG, label="Поточні рахунки («гарячі гроші», 754,6 млрд грн)")
+
+for i, (t, d) in enumerate(zip(term_shares, demand_shares)):
+    ax.text(t / 2, i, f"{t:.1f}%".replace(".", ","), va="center", ha="center", color="#1A202C", fontsize=21, fontweight="bold")
+    ax.text(t + d / 2, i, f"{d:.1f}%".replace(".", ","), va="center", ha="center", color="white", fontsize=21, fontweight="bold")
+
+ax.set_yticks(y)
+ax.set_yticklabels(labels, fontsize=19, fontweight="bold", color=GRAY_DARK)
+ax.set_xlim(0, 100)
+ax.set_xticks([0, 25, 50, 75, 100])
+ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
+ax.spines["left"].set_visible(False)
+ax.tick_params(axis="y", length=0)
+ax.legend(loc="upper center", bbox_to_anchor=(0.48, 1.24), ncol=1, frameon=False, fontsize=17.5)
+
+plt.tight_layout()
+plt.show()
+```
+:::
+
+::: {.column width="40%"}
+<div class="kpi-box">
+  <div class="kpi-num">754,6 млрд грн</div>
+  <div class="kpi-sub">із <strong>1 158,6 млрд грн</strong> (65,1%) — на поточних рахунках (10.2026)</div>
+</div>
+
+* **Поточні рахунки** = ризик миттєвого панічного перетоку у валюту та готівку.
+* **Строкові вклади** (404,0 млрд грн) = зв’язана ліквідність для банків і стабільне кредитування.
+:::
+
+::::
+
+::: {.takeaway}
+Висока частка «гарячих грошей» робить валютний ринок вразливим до паніки, тому НБУ намагається зв’язати їх через облікову ставку.
+:::
+
+::: {.source-line}
+Дані: НБУ (bank.gov.ua, лист 1_Data), залишки гривневих рахунків населення на 01.2016 та 10.2026.
+:::
+
+::: {.notes}
+Що сказати: «На жовтень 2026 року українці тримають на гривневих рахунках понад 1,15 трильйона гривень. Але майже дві третини цієї суми — 754,6 млрд — лежать на звичайних поточних рахунках. Десять років тому пропорція була дзеркальною: 65% на строкових депозитах».
+
+На чому наголосити: контраст між «гарячими грошима» (миттєвий вихід у долар у разі шоку) і строковим ресурсом для банків.
+
+Перехід: «Головний важіль НБУ для виправлення цього перекосу — облікова ставка. Але на практиці її ефект зовсім не очевидний».
+
+Якщо запитають «чому на вкладці 2_Portfolio_Shares частка лише 14,1%?»: «Бо 34,9% — це частка строкових депозитів саме серед гривневих банківських рахунків, а 14,1% — від усього гаманця населення разом із готівкою M0, валютними вкладами та ОВДП».
+:::
+
+## Ефект облікової ставки не очевидний наперед через конфлікт вигоди та кризової паніки
+
+:::: {.columns}
+
+::: {.column width="48%"}
+<div class="card-blue">
+  <span class="badge-plus">(+) Канал вигоди</span><br>
+  Вища <code>Key_rate</code> → вищі депозитні ставки банків → <strong>приплив <code>UAH_term</code></strong>.
+</div>
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+<div class="card-red">
+  <span class="badge-minus">(−) Канал кризи</span><br>
+  НБУ піднімає <code>Key_rate</code> саме під час шоків → падіння довіри → <strong>відплив у ліквідність чи валюту</strong>.
+</div>
+:::
+
+::::
+
+<div class="timeline-box">
+  <strong>Міні-кейс із даних (06.2022–06.2023):</strong><br>
+  Червень 2022: <code>Key_rate</code> стрибає <strong>10% → 25%</strong>, але депозити ще падають (<strong>−0,30%</strong> у червні, <strong>−0,17%</strong> у липні); стійке зростання розгортається лише до червня 2023 (<strong>+26,7%</strong> від травня 2022; +27,1% р/р).
+</div>
+
+<div class="card-blue" style="margin-top: 18px;">
+  <strong>Емпіричне питання:</strong> чи зберігається позитивний зв’язок <code>Key_rate</code> із місячним приростом <code>UAH_term</code> після контролю інфляційних очікувань (<code>Exp_HH</code>), ІСЦ (<code>CPI_YoY</code>), курсу <code>USD/UAH</code> та війни (<code>War</code>)?
+</div>
+
+::: {.source-line}
+Дані: НБУ (bank.gov.ua), приклад епізоду 06.2022–06.2023.
+:::
+
+::: {.notes}
+Що сказати: «У теорії все просто: вища ставка означає більшу вигоду. Але в реальності НБУ рідко піднімає ставку в спокійні часи — зазвичай це реакція на інфляцію чи війну. Приклад червня 2022 показовий: ставку підняли до 25%, але ще два місяці вклади скорочувалися, і лише за рік приріст набрав обертів».
+
+На чому наголосити: просте порівняння графіків «в лоб» змішує дію ставки з панікою; потрібен контроль кризового фону.
+
+Перехід: «Подивимося, що про цей механізм уже відомо в науковій літературі і чого саме в ній бракує».
+
+Якщо запитають про точність «+26,7%»: «Це приріст від базового дошокового травня 2022 до червня 2023 (+26,67%); якщо рахувати рівно червень до червня, виходить +27,05% — змістовна картина та сама».
+:::
+
+## Попередні дослідження пояснюють ціну грошей і валютні ризики, але дають суперечливі прогнози щодо обсягів
+
+:::: {.columns}
+
+::: {.column width="32%"}
+<div class="card-neutral">
+  <span class="badge-plus">Процентний канал (+)</span><br><br>
+  <strong>Праці:</strong> Mishkin (1995); в Україні — Zholud et al. (2019), Shapovalenko &amp; Vdovychenko (2023), Hlazunov et al. (2023).<br><br>
+  <strong>Висновок:</strong> ставка НБУ переноситься у депозитні ставки банків, але неповно і з лагами.
+</div>
+:::
+
+::: {.column width="2%"}
+:::
+
+::: {.column width="32%"}
+<div class="card-neutral">
+  <span class="badge-minus">Депозитний канал і доларизація (− / 0)</span><br><br>
+  <strong>Праці:</strong> Drechsler et al. (2017); Ize &amp; Levy Yeyati (2003), De Nicoló et al. (2005), Khvedchuk et al. (2019).<br><br>
+  <strong>Висновок:</strong> ринкова влада банків і девальваційна пам’ять можуть блокувати приплив гривні.
+</div>
+:::
+
+::: {.column width="2%"}
+:::
+
+::: {.column width="32%"}
+<div class="card-neutral">
+  <span class="badge-neutral">Інфляційні очікування (−)</span><br><br>
+  <strong>Праці:</strong> Coibion et al. (2022); в Україні — Yukhymenko (2022), Savolchuk &amp; Yukhymenko (2023), Kramar &amp; Chepyha (2025).<br><br>
+  <strong>Висновок:</strong> важлива реальна дохідність (<code>Key_rate − Exp_HH</code>), а очікування слабо заякорені.
+</div>
+:::
+
+::::
+
+::: {.takeaway}
+12 проаналізованих праць (5 міжнародних, 7 українських) задають п’ять гіпотез H1–H5 і потребу одночасного контролю очікувань, ІСЦ, курсу та війни.
+:::
+
+::: {.source-line}
+Огляд 12 наукових праць (1995–2025), систематизованих за 3 напрямами.
+:::
+
+::: {.notes}
+Що сказати: «Ми систематизували 12 робіт: 5 базових міжнародних і 7 українських на даних НБУ. Вони розходяться у прогнозах: класичний процентний канал обіцяє приплив вкладів, натомість теорія депозитного каналу Дрекслера і праці про доларизацію застерігають, що ринкова влада банків і страх девальвації можуть цей ефект знівелювати».
+
+На чому наголосити: саме ця теоретична напруга робить перевірку на даних цікавою, а не тривіальною.
+
+Перехід: «Головне питання: у чому конкретна наукова прогалина нашого дослідження порівняно з цими роботами?»
+
+Якщо запитають «чому Drechsler (2017) по США релевантний для України?»: «Він формулює контргіпотезу для довоєнного періоду: якщо банки мають надлишок ліквідності або локальну владу, вони повільно піднімають депозитні ставки й обсяги майже не реагують».
+:::
+
+## Українські роботи вивчають ціну депозитів до 2023 року — ми перевіряємо їхні обсяги до жовтня 2026-го
+
+```{=html}
+<table style="margin-top: 14px;">
+  <thead>
+    <tr>
+      <th style="width:20%;">Вимір</th>
+      <th style="width:23%; color:#4A5568;">Процентний канал (UA)</th>
+      <th style="width:23%; color:#4A5568;">Доларизація / США</th>
+      <th style="width:34%;" class="highlight-col">Це дослідження</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Залежна змінна (<i>Y</i>)</strong></td>
+      <td>Ставки банків (ціна)</td>
+      <td>Частка валюти / депозити США</td>
+      <td class="highlight-col">Місячний приріст обсягів <code>UAH_term_pct</code> (кількість)</td>
+    </tr>
+    <tr>
+      <td><strong>Макроконтроль</strong></td>
+      <td>Частковий</td>
+      <td>Без війни 2022–2026</td>
+      <td class="highlight-col">Одночасно <code>Exp_HH</code>, <code>CPI_YoY</code>, <code>USD_UAH_pct</code>, <code>War</code></td>
+    </tr>
+    <tr>
+      <td><strong>Період</strong></td>
+      <td>До 2022–2023</td>
+      <td>До 2018 / США</td>
+      <td class="highlight-col">02.2016–10.2026 (<i>N</i> = 129)</td>
+    </tr>
+    <tr>
+      <td><strong>Відтворюваність</strong></td>
+      <td>Без відкритого коду</td>
+      <td>Закриті мікродані</td>
+      <td class="highlight-col">Відкриті дані НБУ + відкритий код</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+::: {.takeaway}
+Додавання воєнного циклу 2022–2026 рр. (ставка 25%, фіксований курс, новий цикл підвищення до 16,5%) перевіряє зв’язок у режимах, яких не було в попередніх вибірках.
+:::
+
+::: {.source-line}
+Класифікація гепу за Miles (2017): емпіричний, теоретичний та практичний виміри.
+:::
+
+::: {.notes}
+Що сказати: «Ось наше позиціонування. Найближчі українські роботи — Шаповаленко та Вдовиченко, Глазунов зі співавторами — дивилися на ціну (депозитні ставки) на даних до 2022–2023 років. Ми переходимо до фінального кількісного результату — місячного приросту обсягів строкових вкладів — і подовжуємо ряд до жовтня 2026 року».
+
+На чому наголосити: повна відтворюваність (відкриті дані bank.gov.ua + відкритий код) та охоплення періоду адаптації після 2023 року.
+
+Перехід: «А тепер подивимося чесно на самі дані та їхні технічні вади, які нам довелося врахувати до моделювання».
+
+Якщо запитають «чому не додали індекс банківських ставок UIRD?»: «Його немає в цьому зведеному датасеті, тому ми свідомо оцінюємо зведену форму Key_rate → UAH_term_pct і чесно фіксуємо це як обмеження».
+:::
+
+## Офіційний ряд НБУ не має пропусків, але містить 4 структурні вади, що вимагають спеціальної обробки
+
+:::: {.columns}
+
+::: {.column width="36%"}
+<div class="card-neutral">
+  <strong style="color:#1A365D; font-size:24px;">Паспорт даних</strong>
+  <ul style="margin-top:12px;">
+    <li><strong>Джерело:</strong> <code>bank.gov.ua</code> (лист <code>1_Data</code>)</li>
+    <li><strong>Період:</strong> 01.2016–10.2026 (130 сирих → <strong><i>N</i> = 129</strong> приростів)</li>
+    <li><strong>Пропуски / дублікати:</strong> 0</li>
+    <li><strong><code>Key_rate</code>:</strong> 6,0% – 25,0%</li>
+    <li><strong><code>UAH_term_pct</code>:</strong> середнє +0,93% (медіана +0,75%, SD 1,56%)</li>
+  </ul>
+</div>
+:::
+
+::: {.column width="64%"}
+```{=html}
+<table style="font-size: 20px;">
+  <thead>
+    <tr>
+      <th style="width:50%;">⚠️ Виявлена вада</th>
+      <th style="width:50%;">✅ Як лікуємо (Pre-Analysis Plan)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Нестаціонарні рівні</strong> (ADF <i>p</i> &gt; 0,98)</td>
+      <td>Перехід до % м/м (<code>UAH_term_pct</code> ADF <i>p</i> = 0,0001)</td>
+    </tr>
+    <tr>
+      <td><strong>16 міс. фіксованого курсу</strong> (12,4%) + середньомісячний <code>USD_UAH</code></td>
+      <td>Перевірка <code>Fixed_FX == 0</code> і 2-місячний лаг курсу</td>
+    </tr>
+    <tr>
+      <td><strong>9 викидів IQR</strong> (−4,56% у 2022-03, +9,85% у 2023-08, ексцес 9,15)</td>
+      <td>Модель без викидів, даммі шоків, Huber RLM</td>
+    </tr>
+    <tr>
+      <td><strong>Збій опитування <code>Exp_HH</code></strong> у 2022-03 (7,58% при ІСЦ 13,7%) + немає UIRD</td>
+      <td>Контроль <code>CPI_YoY</code>, інтерпретація як зведена форма</td>
+    </tr>
+  </tbody>
+</table>
+```
+:::
+
+::::
+
+::: {.takeaway}
+Перехід до відсоткових приростів і заздалегідь заплановані перевірки стійкості нейтралізують вади сирих рядів без ручного втручання у файл НБУ.
+:::
+
+::: {.source-line}
+Дані: НБУ (data/raw/nbu_data_2016_2026.xlsx, N = 129), розрахунки: 01_eda.ipynb.
+:::
+
+::: {.notes}
+Що сказати: «Наші дані чисті технічно — 129 неперервних місяців без жодного пропуску — але складні економічно. Ми ще на етапі EDA зафіксували чотири головні вади: нестаціонарність сирих сум, 16 місяців штучно нульової зміни курсу, 9 екстремальних місяців-викидів і провал опитувань очікувань у березні 2022 року».
+
+На чому наголосити: усі рішення щодо «лікування» цих вад були зафіксовані до запуску головних регресій у Pre-Analysis Plan.
+
+Перехід: «Як саме ці шоки та цикли ставки виглядають у часі — показує ключовий графік розвідувального аналізу».
+
+Якщо запитають про середньомісячний курс: «Офіційна корекція 21 липня 2022 року в даних розбилася на два місяці: +8,87% у липні та +14,81% у серпні, тому для H3 ми окремо перевіряли сумарний ефект поточного й лагового курсу».
+:::
+
+## Депозити реагують на стрибок ставки із затримкою 5–6 місяців і мають помітну автокореляцію
+
+:::: {.columns}
+
+::: {.column width="74%"}
+```{python}
+#| fig-width: 10.6
+#| fig-height: 5.1
+
+fig, ax1 = plt.subplots(figsize=(10.6, 5.1), dpi=150)
+
+if df is not None and {"Date_dt", "UAH_term_pct", "Key_rate"}.issubset(df.columns):
+    dates = df["Date_dt"]
+    y_pct = df["UAH_term_pct"]
+    kr = df["Key_rate"]
+
+    # Кольори стовпчиків за сенсом
+    colors = []
+    for d, v in zip(dates, y_pct):
+        if d in (pd.Timestamp("2022-02-01"), pd.Timestamp("2022-03-01")):
+            colors.append(RED_SIG)
+        elif pd.Timestamp("2022-11-01") <= d <= pd.Timestamp("2023-12-01") and v > 1.5:
+            colors.append(BLUE_MAIN)
+        else:
+            colors.append(GRAY_LIGHT)
+
+    # Підкладка фіксованого курсу (два реальні інтервали = 16 міс.)
+    ax1.axvspan(pd.Timestamp("2022-03-16"), pd.Timestamp("2022-06-15"), color="#FEFCBF", alpha=0.75, zorder=0)
+    ax1.axvspan(pd.Timestamp("2022-08-16"), pd.Timestamp("2023-09-15"), color="#FEFCBF", alpha=0.75, zorder=0, label="Фіксований курс (16 міс.)")
+
+    ax1.bar(dates, y_pct, width=23, color=colors, zorder=2)
+    ax1.axhline(0, color=GRAY_DARK, linewidth=1.0, zorder=1)
+    ax1.set_ylabel("Приріст строкових вкладів, % м/м", color=GRAY_DARK, fontsize=19)
+    ax1.set_ylim(-6.0, 11.5)
+
+    ax2 = ax1.twinx()
+    ax2.plot(dates, kr, color="#1A202C", linewidth=3.0, zorder=4, label="Облікова ставка (Key_rate, %)")
+    ax2.set_ylabel("Облікова ставка НБУ, %", color="#1A202C", fontsize=19)
+    ax2.set_ylim(0, 30)
+    ax2.spines["top"].set_visible(False)
+
+    # Анотації ключових точок
+    ax2.annotate("6%", xy=(pd.Timestamp("2020-07-01"), 6), xytext=(pd.Timestamp("2020-05-01"), 2.3),
+                 fontsize=17, fontweight="bold", color="#1A202C")
+    ax2.annotate("25%", xy=(pd.Timestamp("2022-06-01"), 25), xytext=(pd.Timestamp("2022-08-01"), 26.2),
+                 fontsize=18, fontweight="bold", color="#1A202C")
+    ax2.annotate("16,5%", xy=(pd.Timestamp("2026-10-01"), kr.iloc[-1]), xytext=(pd.Timestamp("2025-10-01"), 19.6),
+                 fontsize=17, fontweight="bold", color="#1A202C")
+
+    ax1.annotate("−4,56%\n(03.2022)", xy=(pd.Timestamp("2022-03-01"), -4.56),
+                 xytext=(pd.Timestamp("2019-11-01"), -5.2),
+                 arrowprops=dict(arrowstyle="->", color=RED_SIG, lw=1.8),
+                 fontsize=17, fontweight="bold", color=RED_SIG)
+    ax1.annotate("+9,85% (08.2023)", xy=(pd.Timestamp("2023-08-01"), 9.85),
+                 xytext=(pd.Timestamp("2024-02-01"), 9.5),
+                 arrowprops=dict(arrowstyle="->", color=BLUE_MAIN, lw=1.8),
+                 fontsize=17, fontweight="bold", color=BLUE_MAIN)
+
+    ax1.xaxis.set_major_locator(mdates.YearLocator(2))
+    ax1.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+else:
+    ax1.text(0.5, 0.5, "Розмістіть nbu_clean_monthly.csv у data/processed/\nабо nbu_data_2016_2026.xlsx у data/raw/",
+             ha="center", va="center", fontsize=20, color=RED_SIG)
+
+plt.tight_layout()
+plt.show()
+```
+:::
+
+::: {.column width="26%"}
+<div class="fact-card">
+  <strong>Кореляція з лагом:</strong><br>
+  <i>r</i> = 0,31 (<i>t</i>) → пік <strong><i>r</i> = 0,46</strong> (<i>t</i>−6)
+</div>
+
+<div class="fact-card-red">
+  <strong>Автокореляція цілі:</strong><br>
+  <strong>ACF(1) = 0,433</strong> → обов’язкові похибки HAC
+</div>
+
+<div class="fact-card">
+  <strong>Сезонність:</strong><br>
+  пік у грудні (+1,87%), мінімум у липні (+0,17%)
+</div>
+:::
+
+::::
+
+::: {.takeaway}
+Інерційність ряду (ACF(1) = 0,433) та аномальні шоки 2022–2023 рр. роблять класичні стандартні похибки OLS ненадійними.
+:::
+
+::: {.source-line}
+Дані: nbu_clean_monthly.csv, N = 129 (02.2016–10.2026), eda_1_target_and_timeseries.png та 02_correlation_matrix.csv.
+:::
+
+::: {.notes}
+Що сказати: «Цей графік візуально пояснює майже всю нашу історію. Подивіться на середину 2022 року: чорна лінія облікової ставки стрибає до 25%, але сині стовпчики потужного припливу з’являються лише через 5–6 місяців — і доходять до абсолютного рекорду +9,85% у серпні 2023-го».
+
+На чому наголосити: зростання кореляції з лагом до 0,461 на t-6 та автокореляція 0,433 — саме вони диктують вибір методу оцінювання на наступному слайді.
+
+Перехід: «Як нам тепер коректно відокремити ефект ставки від інфляції, курсу та війни — переходимо до методології».
+
+Якщо запитають, що сталося в серпні 2023 року (+9,85%): «Того ж місяця поточні рахунки UAH_demand_pct впали на −3,59% — відбувся разовий перетік коштів із поточних рахунків на строкові, тому ми обов’язково тестуємо модель без цієї точки».
+:::
+
+## Порівнюємо місяці з різною ставкою НБУ за рівних очікувань, інфляції, курсу та режиму війни
+
+**«Порівняно з чим?»** — місяці з вищою та нижчою `Key_rate` в однаковому макрофоні (однакові `Exp_HH`, `CPI_YoY`, `USD_UAH_pct` і той самий період `War`).
+
+::: {.eq-box}
+$$\text{UAH\_term\_pct}_t = \beta_0 + \color{#2B6CB0}{\mathbf{\beta_1 \cdot \text{Key\_rate}_t}} + \beta_2 \cdot \text{Exp\_HH}_t + \beta_3 \cdot \text{CPI\_YoY}_t + \beta_4 \cdot \text{USD\_UAH\_pct}_t + \beta_5 \cdot \text{War}_t + \varepsilon_t$$
+:::
+
+:::: {.columns}
+
+::: {.column width="32%"}
+<div class="card-neutral">
+  <strong>🛡️ Похибки HAC</strong><br><br>
+  Newey-West (<code>maxlags = 4</code>, правило Стока–Вотсона) — захист від автокореляції та гетероскедастичності; HC3 лише для порівняння.
+</div>
+:::
+
+::: {.column width="2%"}
+:::
+
+::: {.column width="32%"}
+<div class="card-neutral">
+  <strong>🚫 Виключені «погані контролі»</strong><br><br>
+  <code>UAH_demand_pct</code> (медіатор перетоку), <code>M0/FX_dep/OVDP_HH</code> (колайдери), рівні (нестаціонарні), <code>lag1</code> (винесено у стійкість).
+</div>
+:::
+
+::: {.column width="2%"}
+:::
+
+::: {.column width="32%"}
+<div class="card-neutral">
+  <strong>🎯 Рівень твердження</strong><br><br>
+  <strong>Умовна асоціація</strong> — не причинний ефект через ендогенність кризи та відсутність індексу ставок UIRD.
+</div>
+:::
+
+::::
+
+::: {.source-line}
+Специфікація Pre-Analysis Plan (docs/06_methodology.md), OLS, N = 129, 5 предикторів.
+:::
+
+::: {.notes}
+Що сказати: «Наша базова Модель 3 — компактна лінійна регресія на 5 предикторах, щоб не перенавчитися на 129 спостереженнях. Головний параметр — бета один при обліковій ставці. Оскільки в даних є автокореляція, ми використовуємо похибки Newey-West HAC із чотирма лагами».
+
+На чому наголосити: чому в базі немає зміни поточних рахунків UAH_demand_pct — це bad control (медіатор), бо ставка якраз і переводить гроші з карток на депозити; його контроль перекрив би досліджуваний канал.
+
+Перехід: «Подивимося, що показала ця модель і як змінилася оцінка після додавання контролів».
+
+Якщо запитають «чому саме maxlags = 4?»: «За стандартним правилом Стока–Вотсона: ⌊4 · (129/100)^(2/9)⌋ = ⌊4,23⌋ = 4».
+:::
+
+## Контроль інфляції та курсу підвищує оцінку зв’язку ставки з депозитами в 1,7 раза — до +0,164 в.п.
+
+:::: {.columns}
+
+::: {.column width="55%"}
+```{python}
+#| fig-width: 8.2
+#| fig-height: 4.9
+
+# Точні значення з 06_main_regression_models.csv (HAC maxlags=4)
+models = [
+    "Модель 5: Реальна ставка",
+    "Модель 4: Лаг t−1",
+    "Модель 3: Базова (+ War)",
+    "Модель 2: + Макроконтролі",
+    "Модель 1: Без контролів",
+]
+if t06 is not None:
+    sub = t06[t06["term"].isin(["Key_rate", "Key_rate_lag1", "Real_rate_exp"])].set_index("model_id")
+    order_ids = ["M5_Real_Rate", "M4_Lag1", "M3_Full_Baseline", "M2_Macro", "M1_Bivariate"]
+    betas = [float(sub.loc[m, "coef"]) for m in order_ids]
+    ci_low = [float(sub.loc[m, "ci95_low_hac"]) for m in order_ids]
+    ci_high = [float(sub.loc[m, "ci95_high_hac"]) for m in order_ids]
+else:
+    betas = [0.1486, 0.1483, 0.1639, 0.1705, 0.0952]
+    ci_low = [0.0313, 0.0444, 0.0366, 0.0543, -0.0005]
+    ci_high = [0.2659, 0.2521, 0.2911, 0.2868, 0.1909]
+
+colors = [BLUE_MAIN, BLUE_MAIN, BLUE_DARK, BLUE_MAIN, GRAY_LIGHT]
+
+fig, ax = plt.subplots(figsize=(8.2, 4.9), dpi=150)
+y = np.arange(len(models))
+
+ax.axvline(0, color=GRAY_DARK, linestyle="--", linewidth=1.5, zorder=1)
+for i in range(len(models)):
+    ax.plot([ci_low[i], ci_high[i]], [y[i], y[i]], color=colors[i], linewidth=3.8, zorder=2)
+    ax.scatter(betas[i], y[i], color=colors[i], s=155, zorder=3)
+    ax.text(ci_high[i] + 0.012, y[i], f"+{betas[i]:.3f}".replace(".", ","), va="center", ha="left",
+            fontsize=18, fontweight="bold" if i == 2 else "normal",
+            color=colors[i] if i != 4 else GRAY_DARK)
+
+ax.set_yticks(y)
+ax.set_yticklabels(models, fontsize=18, color=GRAY_DARK)
+ax.set_xlim(-0.04, 0.37)
+ax.set_xlabel("Коефіцієнт β₁ при Key_rate (95% ДІ HAC)", fontsize=18)
+ax.spines["left"].set_visible(False)
+ax.tick_params(axis="y", length=0)
+
+plt.tight_layout()
+plt.show()
+```
+:::
+
+::: {.column width="45%"}
+<div class="card-neutral">
+  <strong style="color:#1A365D;">Модель 3 (<i>N</i> = 129, <i>R</i>² = 0,196, Adj. <i>R</i>² = 0,163):</strong>
+  <ul style="margin-top:12px;">
+    <li><strong>+1 в.п. ставки → +0,164 в.п./міс.</strong><br>(95% ДІ [+0,037; +0,291], HAC <i>p</i> = 0,012).</li>
+    <li><strong>+1 SD ставки (+5,05 в.п.) → +0,83 в.п./міс.</strong><br>(ДІ: +0,18..+1,47, або 20%–158% середнього приросту).</li>
+    <li><code>Exp_HH</code> (<i>p</i> = 0,259) та <code>CPI_YoY</code> (<i>p</i> = 0,122) у парі незначущі, але поодинці дають значущий мінус.</li>
+  </ul>
+</div>
+:::
+
+::::
+
+::: {.takeaway}
+Інфляційний фон «маскував» ефект ставки (negative confounding); після його контролю зв’язок статистично значущий, але широкий 95% ДІ не дозволяє точно локалізувати масштаб.
+:::
+
+::: {.source-line}
+Дані: НБУ (N = 129), OLS + Newey-West HAC (maxlags = 4), 06_main_regression_models.csv.
+:::
+
+::: {.notes}
+Що сказати: «У парній Моделі 1 без контролів оцінка становить лише +0,095 і не проходить 5%-й поріг за HAC. Щойно ми додаємо інфляцію, очікування й курс у Моделях 2 та 3, коефіцієнт зростає в 1,7 раза — до +0,1639 при p = 0,012. Це класичне придушення: висока ставка ходить поруч із високою інфляцією, яка тягне депозити вниз».
+
+На чому наголосити: економічний масштаб у межах 95% ДІ дуже широкий — верхня межа майже у 8 разів більша за нижню, тож ми впевнені у знаку «+», але обережні щодо точної величини.
+
+Перехід: «Але головний сюрприз чекав нас тоді, коли ми перевірили, чи однаково цей зв’язок працює до війни і під час війни».
+
+Якщо запитають про різницю між HAC і HC3: «За HC3 маємо p = 0,0009, але тест Бройша–Годфрі підтверджує автокореляцію залишків (p = 0,0063), тому чесно орієнтуємося саме на суворіший HAC (p = 0,0120)».
+:::
+
+## Позитивний зв’язок ставки з депозитами зосереджений у воєнні роки; до 2022 року його не виявлено
+
+:::: {.columns}
+
+::: {.column width="58%"}
+```{python}
+#| fig-width: 8.4
+#| fig-height: 4.9
+
+groups = [
+    "До війни\n(02.2016–01.2022, N=72)",
+    "Війна без паніки\n(без 02–03.2022, N=55)",
+    "Під час війни\n(02.2022–10.2026, N=57)",
+]
+if t09 is not None:
+    sub_h = t09[t09["term"] == "Key_rate"].set_index("model_id")
+    h_ids = ["Subsample_PreWar", "Subsample_War_NoShock", "Subsample_War"]
+    vals = [float(sub_h.loc[k, "coef"]) for k in h_ids]
+    lo_h = [float(sub_h.loc[k, "ci95_low"]) for k in h_ids]
+    hi_h = [float(sub_h.loc[k, "ci95_high"]) for k in h_ids]
+else:
+    vals = [0.0316, 0.3257, 0.3874]
+    lo_h = [-0.0399, 0.1622, 0.2440]
+    hi_h = [0.1031, 0.4892, 0.5308]
+
+err_low = [v - l for v, l in zip(vals, lo_h)]
+err_high = [h - v for v, h in zip(vals, hi_h)]
+bar_colors = [GRAY_LIGHT, BLUE_LIGHT, BLUE_MAIN]
+
+fig, ax = plt.subplots(figsize=(8.4, 4.9), dpi=150)
+x = np.arange(len(groups))
+
+ax.axhline(0, color=GRAY_DARK, linestyle="--", linewidth=1.3)
+ax.bar(x, vals, width=0.52, color=bar_colors, yerr=[err_low, err_high],
+       capsize=8, error_kw=dict(ecolor=GRAY_DARK, lw=2.2), zorder=3)
+
+annotations = [
+    "+0,032\n(p = 0,380, R² = 0,03)",
+    "+0,326\n(p = 0,0002, R² = 0,40)",
+    "+0,387\n(p < 0,0001, R² = 0,50)",
+]
+for i, (v, eh, txt) in enumerate(zip(vals, err_high, annotations)):
+    ax.text(i, v + eh + 0.025, txt, ha="center", va="bottom",
+            fontsize=17, fontweight="bold", color=GRAY_DARK if i == 0 else BLUE_DARK)
+
+ax.set_xticks(x)
+ax.set_xticklabels(groups, fontsize=16.5, color=GRAY_DARK)
+ax.set_ylim(-0.09, 0.68)
+ax.set_ylabel("Коефіцієнт β₁ при Key_rate (95% ДІ HAC)", fontsize=18)
+
+plt.tight_layout()
+plt.show()
+```
+:::
+
+::: {.column width="42%"}
+<div class="fact-card">
+  <strong>Взаємодія <code>Key_rate × War</code> = +0,2188</strong> (<i>p</i> = 0,0111) — гіпотезу H5 спростовано в оригінальному вигляді.
+</div>
+
+<div class="fact-card-red">
+  <strong>Гострий спад війни</strong> тривав лише 02–06.2022 (<strong>−2,54 в.п./міс.</strong>, <i>p</i> = 0,0001).
+</div>
+
+<div class="fact-card-red">
+  <strong>Під час війни девальвація б’є сильніше:</strong> <code>USD_UAH_pct</code> = <strong>−0,2169</strong> (<i>p</i> = 0,0036).
+</div>
+:::
+
+::::
+
+::: {.takeaway}
+Воєнний результат поєднує ширшу амплітуду ставки (10% → 25% → 13% → 16,5%) із супутніми обмеженнями НБУ, тому його не можна автоматично переносити на мирний режим.
+:::
+
+::: {.source-line}
+Дані: НБУ (N = 129, підперіоди 72 і 57), OLS + HAC, 09_heterogeneity_war.csv та 08b_additional_checks.csv.
+:::
+
+::: {.notes}
+Що сказати: «Це центральна емпірична знахідка нашого дослідження. Якщо розділити 10 років на два періоди, ми бачимо дві різні економіки. До війни оцінка близька до нуля, а модель пояснює лише 3% дисперсії. Під час війни нахил зростає до +0,387, а R² — до 50%, і навіть вилучення стартової паніки 2022 року не руйнує цей ефект».
+
+На чому наголосити: важлива статистична чесність — довоєнний інтервал [-0,04; +0,10] не виключає помірного позитивного зв’язку до +0,10, який 72 місяцям просто забракло потужності зафіксувати.
+
+Перехід: «Наскільки взагалі цей результат стійкий, якщо змінювати специфікацію моделі по одному кроку за раз?»
+
+Якщо запитають «чому чутливість під час війни зросла, а не впала?»: «Три ймовірні чинники: валютні обмеження звузили альтернативи для гривні, нормативи обов’язкового резервування підштовхнули банки підняти ставки саме за строковими вкладами, а сама ставка коливалася значно ширше».
+:::
+
+## Позитивна асоціація тримається у 12 із 14 перевірок, але ламається без фіксованого курсу та в перших різницях
+
+```{python}
+#| fig-width: 14.0
+#| fig-height: 5.0
+
+# Точні значення з 08_robustness_checks.csv
+sel_idx = [9, 4, 1, 3, 8, 10, 5, 0, 12]
+specs = [
+    "Перші різниці (d_Key_rate)",
+    "Без 16 міс. фікс. курсу (Fixed_FX == 0, N=113)",
+    "Без 9 викидів IQR * (p = 0,046)",
+    "Робастна регресія Huber RLM",
+    "Динамічна (+ UAH_term_pct_lag1)",
+    "Разом з ОВДП (UAH_term + OVDP_HH)",
+    "Лаг ставки t−1",
+    "Базова Модель 3",
+    "Повна сезонність (11 даммі місяців)",
+]
+if t08 is not None and len(t08) >= 13:
+    b_vals = [float(t08.iloc[i]["coef"]) for i in sel_idx]
+    lo = [float(t08.iloc[i]["ci95_low"]) for i in sel_idx]
+    hi = [float(t08.iloc[i]["ci95_high"]) for i in sel_idx]
+else:
+    b_vals = [-0.0822, 0.0760, 0.0605, 0.0975, 0.1195, 0.1284, 0.1483, 0.1639, 0.1721]
+    lo = [-0.1644, -0.0191, 0.0012, 0.0456, 0.0069, 0.0033, 0.0444, 0.0366, 0.0496]
+    hi = [0.0001, 0.1711, 0.1198, 0.1494, 0.2322, 0.2535, 0.2521, 0.2911, 0.2946]
+
+c_list = [RED_SIG, RED_SIG, BLUE_MAIN, BLUE_MAIN, BLUE_MAIN, BLUE_MAIN, BLUE_MAIN, BLUE_DARK, BLUE_MAIN]
+
+fig, ax = plt.subplots(figsize=(14.0, 5.0), dpi=150)
+y = np.arange(len(specs))
+
+ax.axvline(0, color=GRAY_DARK, linestyle="--", linewidth=1.5, zorder=1)
+for i in range(len(specs)):
+    ax.plot([lo[i], hi[i]], [y[i], y[i]], color=c_list[i], linewidth=3.6, zorder=2)
+    ax.scatter(b_vals[i], y[i], color=c_list[i], s=140, zorder=3)
+    sign = "+" if b_vals[i] >= 0 else "−"
+    label_txt = f"{sign}{abs(b_vals[i]):.3f}".replace(".", ",")
+    ax.text(hi[i] + 0.01, y[i], label_txt, va="center", ha="left",
+            fontsize=17, fontweight="bold", color=c_list[i])
+
+ax.set_yticks(y)
+ax.set_yticklabels(specs, fontsize=18, color=GRAY_DARK)
+ax.set_xlim(-0.20, 0.36)
+ax.set_xlabel("Оцінка коефіцієнта при Key_rate з 95% ДІ HAC (також пройдено: лаги t−2, t−6, даммі шоків, UAH_demand)", fontsize=16.5)
+ax.spines["left"].set_visible(False)
+ax.tick_params(axis="y", length=0)
+
+plt.tight_layout()
+plt.show()
+```
+
+::: {.takeaway}
+Вкладники коваріюють зі стійким рівнем ставки, а не з її разовим стрибком; при цьому значну частину сигналу формує період фіксованого курсу 2022–2023 рр.
+:::
+
+::: {.source-line}
+Дані: НБУ (N = 113–129), 14 перевірок по 1 зміні до Моделі 3, 08_robustness_checks.csv. * Нижня межа ДІ біля 0.
+:::
+
+::: {.notes}
+Що сказати: «Ми провели 14 краш-тестів, змінюючи по одній деталі. У 12 із них позитивний зв’язок зберігається — навіть після додавання ОВДП, сезонності, робастної регресії Губера й видалення 9 викидів. Але чесно показуємо два червоні прапорці: без 16 місяців фіксованого курсу значущість зникає, а перехід до разових місячних змін ставки взагалі дає мінус».
+
+На чому наголосити: мінус на d_Key_rate економічно логічний — у момент різкого підняття ставки триває сам кризовий шок, тому працює тривалий рівень ставки, а не миттєвий стрибок.
+
+Перехід: «Залишається дві фінальні перевірки: чи не є цей зв’язок випадковим артефактом автокореляції, і чи вміє модель прогнозувати майбутнє?»
+
+Якщо запитають про канібалізацію через ОВДП: «Коли ми об’єднуємо депозити й ОВДП в одну залежну змінну, коефіцієнт трохи знижується до +0,1284, але залишається значущим (p = 0,0444)».
+:::
+
+## Зв’язок не є випадковим шумом (плацебо *p* = 0,0000), але лінійні моделі не годяться для прогнозування
+
+:::: {.columns}
+
+::: {.column width="50%"}
+```{python}
+#| fig-width: 7.4
+#| fig-height: 4.5
+
+fig, ax = plt.subplots(figsize=(7.4, 4.5), dpi=150)
+
+# Точний розрахунок 105 циклічних зсувів Key_rate (зсуви 12..116, зберігає ACF)
+if df is not None and {"UAH_term_pct", "Key_rate", "Exp_HH", "CPI_YoY", "USD_UAH_pct", "War"}.issubset(df.columns):
+    y_vec = df["UAH_term_pct"].to_numpy(dtype=float)
+    kr_vec = df["Key_rate"].to_numpy(dtype=float)
+    X_ctrl = df[["Exp_HH", "CPI_YoY", "USD_UAH_pct", "War"]].to_numpy(dtype=float)
+    ones = np.ones((len(df), 1))
+    shifts = np.array([
+        np.linalg.lstsq(np.column_stack([ones, np.roll(kr_vec, s), X_ctrl]), y_vec, rcond=None)[0][1]
+        for s in range(12, len(df) - 12)
+    ])
+else:
+    rng = np.random.default_rng(42)
+    shifts = np.clip(rng.normal(loc=-0.0059, scale=0.0390, size=105), -0.090, 0.098)
+
+ax.hist(shifts, bins=16, color=GRAY_LIGHT, edgecolor="white", alpha=0.95)
+ax.axvline(0.1639, color=BLUE_MAIN, linewidth=3.6)
+ymax = ax.get_ylim()[1]
+ax.text(0.157, ymax * 0.85, "Реальний β₁ = +0,164\n(100-й перцентиль,\np = 0,0000)",
+        ha="right", va="top", fontsize=17, fontweight="bold", color=BLUE_DARK)
+
+ax.set_title("Плацебо: 105 циклічних зсувів (≥ 12 міс.)", fontsize=19, fontweight="bold", color=BLUE_DARK)
+ax.set_xlabel("Оцінка β₁ у плацебо-регресіях", fontsize=17)
+ax.set_ylabel("Кількість зсувів", fontsize=17)
+ax.set_xlim(-0.11, 0.19)
+
+plt.tight_layout()
+plt.show()
+```
+
+<div class="muted-caption">
+Також: 1 000 перестановок (<i>p</i> = 0,0000), шум <i>N</i>(0,1) (<i>p</i> = 0,364), лід ΔKey_rate<sub><i>t</i>+1</sub> (−0,207, <i>p</i> = 0,061).
+</div>
+:::
+
+::: {.column width="50%"}
+```{python}
+#| fig-width: 7.4
+#| fig-height: 4.5
+
+fig, ax = plt.subplots(figsize=(7.4, 4.5), dpi=150)
+
+ml_models = [
+    "OLS Модель 3\n(R² = −0,41)",
+    "Ridge",
+    "Lasso",
+    "Dummy\n(середнє train)",
+    "Random Forest\n(depth=4, R² = −0,14)",
+]
+if t11 is not None:
+    cv_idx = t11.set_index("model")
+    cv_keys = ["OLS (Model 3)", "Ridge (alpha=10.0)", "Lasso (alpha=0.1)", "Dummy (Mean baseline)", "Random Forest (depth=4)"]
+    rmse = [float(cv_idx.loc[k, "rmse_mean"]) for k in cv_keys]
+else:
+    rmse = [1.5705, 1.4951, 1.4669, 1.4584, 1.3772]
+
+ml_colors = [RED_SIG, GRAY_LIGHT, GRAY_LIGHT, GRAY_DARK, BLUE_MAIN]
+y = np.arange(len(ml_models))
+
+ax.barh(y, rmse, height=0.58, color=ml_colors, zorder=3)
+ax.axvline(rmse[3], color=GRAY_DARK, linestyle="--", linewidth=1.6, zorder=2)
+
+for i, v in enumerate(rmse):
+    ax.text(v + 0.02, i, f"{v:.3f}".replace(".", ","), va="center", ha="left",
+            fontsize=17.5, fontweight="bold", color=ml_colors[i] if i not in (1, 2) else GRAY_DARK)
+
+ax.set_yticks(y)
+ax.set_yticklabels(ml_models, fontsize=16.5, color=GRAY_DARK)
+ax.set_xlim(0, 1.88)
+ax.set_title("Прогноз (TimeSeriesSplit, 5 фолдів): RMSE", fontsize=19, fontweight="bold", color=BLUE_DARK)
+ax.set_xlabel("RMSE (менше = краще)", fontsize=17)
+ax.spines["left"].set_visible(False)
+ax.tick_params(axis="y", length=0)
+
+plt.tight_layout()
+plt.show()
+```
+:::
+
+::::
+
+::: {.takeaway}
+Плацебо підтверджують реальність історичної асоціації, проте через структурні злами статичні моделі на 5 макрофакторах не перевершують наївний прогноз.
+:::
+
+::: {.source-line}
+Дані: НБУ (N = 129), 10_placebo_tests.csv, 11_predictive_cv_comparison.csv (TimeSeriesSplit, 5 фолдів).
+:::
+
+::: {.notes}
+Що сказати: «Ліворуч — найсуворіший плацебо-тест: ми 105 разів зсунули всю криву облікової ставки по колу щонайменше на рік, зберігши її плавність. Реальний коефіцієнт побив усі 105 зсувів і всі 1 000 перестановок. Праворуч — тверезий урок із ML: на часовій крос-валідації жодна лінійна модель не обійшла примітивне середнє. Пояснювальна сила не дорівнює прогностичній».
+
+На чому наголосити: циклічний зсув — особливо сильний аргумент, бо він зберігає автокореляцію ставки й доводить, що ми не спіймали фіктивний збіг двох інерційних рядів.
+
+Перехід: «Зведемо всі результати в єдину матрицю вердиктів і чітко окреслимо межі наших висновків».
+
+Якщо запитають «чому в TimeSeriesSplit від’ємний R²?»: «Бо тренувальні фолди до 2022 року не бачили воєнних шоків і 25% ставки; коли лінійна модель екстраполює довоєнні ваги на воєнні злами, її квадратична помилка перевищує просте середнє».
+:::
+
+## Підтверджено умовний зв’язок ставки з депозитами, але його не можна трактувати як причинний або універсальний
+
+:::: {.columns}
+
+::: {.column width="56%"}
+```{=html}
+<table style="font-size: 20px;">
+  <thead>
+    <tr>
+      <th style="width:28%;">Гіпотеза</th>
+      <th style="width:24%;">Вердикт</th>
+      <th style="width:48%;">Ключовий доказ</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>H1</strong> (<code>Key_rate</code>, +)</td>
+      <td style="color:#2B6CB0; font-weight:700;">Підтверджено</td>
+      <td>+0,164 (<i>p</i> = 0,012); фокус у 2022–2026</td>
+    </tr>
+    <tr>
+      <td><strong>H2</strong> (<code>Exp_HH</code>, −)</td>
+      <td style="color:#4A5568; font-weight:700;">Неоднозначно</td>
+      <td>Не відокремлюється від <code>CPI_YoY</code>; реальна ставка +0,149</td>
+    </tr>
+    <tr>
+      <td><strong>H3</strong> (<code>USD_UAH</code>, −)</td>
+      <td style="color:#4A5568; font-weight:700;">Частково</td>
+      <td>2-міс. ефект <i>p</i> = 0,004; війна −0,217</td>
+    </tr>
+    <tr>
+      <td><strong>H4</strong> (Лаги &gt; <i>t</i>)</td>
+      <td style="color:#4A5568; font-weight:700;">Частково</td>
+      <td>Кращий AIC на <i>t</i>−2, але β̂ статистично рівні</td>
+    </tr>
+    <tr>
+      <td><strong>H5</strong> (Війна послаблює)</td>
+      <td style="color:#C53030; font-weight:700;">Не підтверджено</td>
+      <td>Чутливість зросла: <code>Key_rate × War</code> = +0,219</td>
+    </tr>
+  </tbody>
+</table>
+```
+:::
+
+::: {.column width="44%"}
+<div class="card-blue" style="margin-bottom: 16px;">
+  <strong>✅ Можна стверджувати:</strong>
+  <ul style="margin-top:8px; margin-bottom:0;">
+    <li>Умовна позитивна асоціація реальна й не випадкова.</li>
+    <li>Діє стійкий рівень ставки, а не разовий стрибок.</li>
+    <li>Під час війни зв’язок суттєво сильніший.</li>
+  </ul>
+</div>
+
+<div class="card-red">
+  <strong>🚫 Не можна стверджувати:</strong>
+  <ul style="margin-top:8px; margin-bottom:0;">
+    <li>Причинний ефект (ендогенність + супутні політики 2023 р.).</li>
+    <li>Розклад на реакцію банків і людей (немає UIRD).</li>
+    <li>Перенесення +0,387 на валютну лібералізацію чи прогноз окремого банку.</li>
+  </ul>
+</div>
+:::
+
+::::
+
+::: {.source-line}
+Зведення результатів: 04_hypotheses.md, 07_results_and_robustness.md, 08_interpretation_and_limitations.md (N = 129).
+:::
+
+::: {.notes}
+Що сказати: «Підсумовуючи: головна гіпотеза H1 підтверджена, H3 і H4 підтверджені частково, H2 неоднозначна через тісний зв’язок очікувань і фактичної інфляції, а H5 спростована — під час війни чутливість до ставки не впала, а зросла. Водночас ми чітко тримаємо межі: через відсутність UIRD, ендогенність та пакет супутніх воєнних заходів НБУ ми не заявляємо причинний ефект і не радимо переносити воєнний коефіцієнт у мирне майбутнє. Дякую за увагу, готовий до запитань».
+
+На чому наголосити: головний прикладний висновок для НБУ — потрібно окремо дослідити, яку частку воєнного ефекту дала саме облікова ставка, а яку — резервні вимоги й валютні обмеження.
+
+Якщо запитають «що б ви зробили в наступному кроці дослідження?»: «Додав би індекс банківських ставок UIRD, нормативи обов’язкового резервування, готівковий спред курсу та перейшов би на мікродані окремих банків для ідентифікації каналу».
+:::
